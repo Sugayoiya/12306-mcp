@@ -1,0 +1,18 @@
+version: '3.8'
+
+services:
+  12306-mcp:
+    build: .
+    container_name: 12306-mcp
+    command: npx 12306-mcp --port 8080
+    ports:
+      - "12306:8080"
+    restart: unless-stopped
+    networks:
+      - qnap-eldenring
+    environment:
+      - NODE_ENV=production
+
+networks:
+  qnap-eldenring:
+    external: true
